@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Меркурий - Продажа трансформаторов в Санкт-Петербурге</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .header-contacts {
+            text-align: right;
+        }
+
+        .header-contacts a {
+            color: white;
+            text-decoration: none;
+            display: block;
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin: 5px 0;
+        }
+
+        .header-contacts a:hover {
+            color: #ffd700;
+        }
+
+        .hero {
+            background: linear-gradient(rgba(30, 60, 114, 0.85), rgba(42, 82, 152, 0.85)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23234578" width="1200" height="600"/><path fill="%231a3458" d="M0 300L50 283.3C100 266.7 200 233.3 300 233.3C400 233.3 500 266.7 600 283.3C700 300 800 300 900 283.3C1000 266.7 1100 233.3 1150 216.7L1200 200V600H1150C1100 600 1000 600 900 600C800 600 700 600 600 600C500 600 400 600 300 600C200 600 100 600 50 600H0V300Z"/></svg>');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 20px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background: #ffd700;
+            color: #1e3c72;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 215, 0, 0.5);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section {
+            padding: 60px 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: #1e3c72;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #1e3c72, #ffd700);
+            border-radius: 2px;
+        }
+
+        .advantages {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .advantage-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-top: 4px solid #2a5298;
+        }
+
+        .advantage-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(42, 82, 152, 0.2);
+        }
+
+        .advantage-card h3 {
+            color: #1e3c72;
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+
+        .advantage-card p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        .products {
+            background: #f8f9fa;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover {
+            transform: scale(1.05);
+        }
+
+        .product-header {
+            background: linear-gradient(135deg, #2a5298, #1e3c72);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .product-header h3 {
+            font-size: 1.3rem;
+        }
+
+        .product-body {
+            padding: 20px;
+        }
+
+        .product-body p {
+            color: #666;
+            line-height: 1.7;
+        }
+
+        .stats {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            padding: 60px 20px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #ffd700;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+        }
+
+        .contact {
+            padding: 60px 20px;
+            background: #f8f9fa;
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .contact-info {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+        }
+
+        .contact-info h3 {
+            color: #1e3c72;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        .contact-item {
+            margin: 15px 0;
+            display: flex;
+            align-items: start;
+        }
+
+        .contact-item strong {
+            color: #2a5298;
+            min-width: 80px;
+        }
+
+        .catalog {
+            background: white;
+        }
+
+        .catalog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .catalog-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            border: 2px solid #f0f0f0;
+        }
+
+        .catalog-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(42, 82, 152, 0.25);
+            border-color: #2a5298;
+        }
+
+        .catalog-image {
+            width: 100%;
+            height: 250px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .catalog-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .catalog-card:hover .catalog-image img {
+            transform: scale(1.1);
+        }
+
+        .catalog-info {
+            padding: 25px;
+        }
+
+        .catalog-info h3 {
+            color: #1e3c72;
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .catalog-desc {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .catalog-price {
+            font-size: 2rem;
+            color: #2a5298;
+            font-weight: bold;
+            margin: 20px 0;
+            padding: 15px;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .catalog-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #2a5298, #1e3c72);
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+        }
+
+        .catalog-btn:hover {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(42, 82, 152, 0.3);
+        }
+
+        .footer {
+            background: #1e3c72;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .header-contacts {
+                text-align: center;
+                margin-top: 15px;
+            }
+
+            .catalog-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .catalog-image {
+                height: 200px;
+            }
+
+            .catalog-price {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">⚡ МЕРКУРИЙ</div>
+            <div class="header-contacts">
+                <a href="tel:89624424921">8 (962) 442-49-21</a>
+                <a href="tel:89588581999">8 (958) 858-19-99</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Продажа трансформаторов в Санкт-Петербурге</h1>
+            <p>Силовые и масляные трансформаторы с заводской гарантией до 5 лет</p>
+            <a href="#contact" class="btn">Получить консультацию</a>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Наши преимущества</h2>
+            <div class="advantages">
+                <div class="advantage-card">
+                    <h3>🏢 Собственные склады</h3>
+                    <p>Наши складские помещения в Санкт-Петербурге и области площадью более 800 м² позволяют поддерживать резерв оборудования. Готовы отгрузить заказ в день обращения.</p>
+                </div>
+                <div class="advantage-card">
+                    <h3>💰 Прямые поставки</h3>
+                    <p>Работаем напрямую с производителями, что позволяет предлагать конкурентные цены. Гибкие условия оплаты и индивидуальный подход к каждому заказчику.</p>
+                </div>
+                <div class="advantage-card">
+                    <h3>✅ Гарантия качества</h3>
+                    <p>Заводская гарантия до 5 лет на всё оборудование. Продукция сертифицирована и имеет аттестацию ПАО Россети. Высокое качество сборки и надежность.</p>
+                </div>
+                <div class="advantage-card">
+                    <h3>🔧 Полный цикл услуг</h3>
+                    <p>Поставка оборудования, монтаж трансформаторов, лабораторные испытания, гарантийное обслуживание и ремонт. Всё в одном месте.</p>
+                </div>
+                <div class="advantage-card">
+                    <h3>📋 Работа с госсектором</h3>
+                    <p>Участвуем в тендерах и госзакупках. Готовим полный пакет документации. Работаем с НДС, прозрачные условия сотрудничества.</p>
+                </div>
+                <div class="advantage-card">
+                    <h3>🚚 Быстрая доставка</h3>
+                    <p>Организуем доставку по Санкт-Петербургу и Ленинградской области. Возможен самовывоз со склада. Отгрузка в день заказа при наличии на складе.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section products">
+        <div class="container">
+            <h2 class="section-title">Наша продукция</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-header">
+                        <h3>ТМГ трансформаторы</h3>
+                    </div>
+                    <div class="product-body">
+                        <p>Трехфазные масляные герметичные силовые трансформаторы. Надежная конструкция, длительный срок службы, минимальное обслуживание.</p>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-header">
+                        <h3>ОМП трансформаторы</h3>
+                    </div>
+                    <div class="product-body">
+                        <p>Компактные однофазные масляные трансформаторы для передачи электроэнергии. Оптимальное решение для небольших объектов.</p>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-header">
+                        <h3>ТСЛ трансформаторы</h3>
+                    </div>
+                    <div class="product-body">
+                        <p>Трехфазные сухие трансформаторы с литой изоляцией. Повышенная пожаробезопасность, экологичность, низкий уровень шума.</p>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-header">
+                        <h3>ТМГФ трансформаторы</h3>
+                    </div>
+                    <div class="product-body">
+                        <p>Трехфазные масляные герметичные трансформаторы с увеличенной мощностью. Оптимальны для крупных промышленных объектов.</p>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-header">
+                        <h3>ТМ трансформаторы</h3>
+                    </div>
+                    <div class="product-body">
+                        <p>Масляные трехфазные трансформаторы классической конструкции. Проверенное временем решение для различных применений.</p>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-header">
+                        <h3>Дополнительное оборудование</h3>
+                    </div>
+                    <div class="product-body">
+                        <p>Системы автоматизации, разрядники, изоляторы и другое электротехническое оборудование для комплектации подстанций.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section catalog">
+        <div class="container">
+            <h2 class="section-title">Каталог и цены ТМГ трансформаторов</h2>
+            <div class="catalog-grid">
+                <div class="catalog-card">
+                    <div class="catalog-image">
+                        <img src="images/tmg-25.jpg" alt="ТМГ-25 кВА" onerror="this.src='https://snabenergo23.ru/wp-content/uploads/2022/02/tmg-25.jpg'">
+                    </div>
+                    <div class="catalog-info">
+                        <h3>ТМГ-25 кВА</h3>
+                        <p class="catalog-desc">Трансформатор масляный герметичный мощностью 25 кВА</p>
+                        <div class="catalog-price">128 000 ₽</div>
+                        <a href="tel:89624424921" class="catalog-btn">Заказать</a>
+                    </div>
+                </div>
+
+                <div class="catalog-card">
+                    <div class="catalog-image">
+                        <img src="images/tmg-40.jpg" alt="ТМГ-40 кВА" onerror="this.src='https://snabenergo23.ru/wp-content/uploads/2022/02/tmg-40.jpg'">
+                    </div>
+                    <div class="catalog-info">
+                        <h3>ТМГ-40 кВА</h3>
+                        <p class="catalog-desc">Трансформатор масляный герметичный мощностью 40 кВА</p>
+                        <div class="catalog-price">145 000 ₽</div>
+                        <a href="tel:89624424921" class="catalog-btn">Заказать</a>
+                    </div>
+                </div>
+
+                <div class="catalog-card">
+                    <div class="catalog-image">
+                        <img src="images/tmg-63.jpg" alt="ТМГ-63 кВА" onerror="this.src='https://snabenergo23.ru/wp-content/uploads/2022/02/tmg-63.jpg'">
+                    </div>
+                    <div class="catalog-info">
+                        <h3>ТМГ-63 кВА</h3>
+                        <p class="catalog-desc">Трансформатор масляный герметичный мощностью 63 кВА</p>
+                        <div class="catalog-price">170 000 ₽</div>
+                        <a href="tel:89624424921" class="catalog-btn">Заказать</a>
+                    </div>
+                </div>
+
+                <div class="catalog-card">
+                    <div class="catalog-image">
+                        <img src="images/tmg-100.jpg" alt="ТМГ-100 кВА" onerror="this.src='https://snabenergo23.ru/wp-content/uploads/2022/02/tmg-100.jpg'">
+                    </div>
+                    <div class="catalog-info">
+                        <h3>ТМГ-100 кВА</h3>
+                        <p class="catalog-desc">Трансформатор масляный герметичный мощностью 100 кВА</p>
+                        <div class="catalog-price">210 000 ₽</div>
+                        <a href="tel:89624424921" class="catalog-btn">Заказать</a>
+                    </div>
+                </div>
+
+                <div class="catalog-card">
+                    <div class="catalog-image">
+                        <img src="images/tmg-160.jpg" alt="ТМГ-160 кВА" onerror="this.src='https://snabenergo23.ru/wp-content/uploads/2022/02/tmg-160.jpg'">
+                    </div>
+                    <div class="catalog-info">
+                        <h3>ТМГ-160 кВА</h3>
+                        <p class="catalog-desc">Трансформатор масляный герметичный мощностью 160 кВА</p>
+                        <div class="catalog-price">265 000 ₽</div>
+                        <a href="tel:89624424921" class="catalog-btn">Заказать</a>
+                    </div>
+                </div>
+
+                <div class="catalog-card">
+                    <div class="catalog-image">
+                        <img src="images/tmg-250.jpg" alt="ТМГ-250 кВА" onerror="this.src='https://snabenergo23.ru/wp-content/uploads/2022/02/tmg-250.jpg'">
+                    </div>
+                    <div class="catalog-info">
+                        <h3>ТМГ-250 кВА</h3>
+                        <p class="catalog-desc">Трансформатор масляный герметичный мощностью 250 кВА</p>
+                        <div class="catalog-price">340 000 ₽</div>
+                        <a href="tel:89624424921" class="catalog-btn">Заказать</a>
+                    </div>
+                </div>
+
+                <div class="catalog-card">
+                    <div class="catalog-image">
+                        <img src="images/tmg-400.jpg" alt="ТМГ-400 кВА" onerror="this.src='https://snabenergo23.ru/wp-content/uploads/2022/02/tmg-400.jpg'">
+                    </div>
+                    <div class="catalog-info">
+                        <h3>ТМГ-400 кВА</h3>
+                        <p class="catalog-desc">Трансформатор масляный герметичный мощностью 400 кВА</p>
+                        <div class="catalog-price">450 000 ₽</div>
+                        <a href="tel:89624424921" class="catalog-btn">Заказать</a>
+                    </div>
+                </div>
+
+                <div class="catalog-card">
+                    <div class="catalog-image">
+                        <img src="images/tmg-630.jpg" alt="ТМГ-630 кВА" onerror="this.src='https://snabenergo23.ru/wp-content/uploads/2022/02/tmg-630.jpg'">
+                    </div>
+                    <div class="catalog-info">
+                        <h3>ТМГ-630 кВА</h3>
+                        <p class="catalog-desc">Трансформатор масляный герметичный мощностью 630 кВА</p>
+                        <div class="catalog-price">615 000 ₽</div>
+                        <a href="tel:89624424921" class="catalog-btn">Заказать</a>
+                    </div>
+                </div>
+
+                <div class="catalog-card">
+                    <div class="catalog-image">
+                        <img src="images/tmg-1000.jpg" alt="ТМГ-1000 кВА" onerror="this.src='https://snabenergo23.ru/wp-content/uploads/2022/02/tmg-1000.jpg'">
+                    </div>
+                    <div class="catalog-info">
+                        <h3>ТМГ-1000 кВА</h3>
+                        <p class="catalog-desc">Трансформатор масляный герметичный мощностью 1000 кВА</p>
+                        <div class="catalog-price">880 000 ₽</div>
+                        <a href="tel:89624424921" class="catalog-btn">Заказать</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats">
+        <div class="container">
+            <h2 class="section-title" style="color: white;">Меркурий в цифрах</h2>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">12+</div>
+                    <div class="stat-label">лет опыта в энергетике</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">150+</div>
+                    <div class="stat-label">реализованных проектов</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">1500+</div>
+                    <div class="stat-label">поставленных трансформаторов</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">довольных клиентов</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">Контакты</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>📍 Офис</h3>
+                    <div class="contact-item">
+                        <strong>Адрес:</strong>
+                        <span>г. Санкт-Петербург</span>
+                    </div>
+                    <div class="contact-item">
+                        <strong>Режим:</strong>
+                        <span>ПН - ПТ: 9:00 — 18:00<br>СБ - ВС: выходной</span>
+                    </div>
+                </div>
+                <div class="contact-info">
+                    <h3>📞 Телефоны</h3>
+                    <div class="contact-item">
+                        <strong>Отдел продаж:</strong>
+                        <span><a href="tel:89624424921" style="color: #2a5298; text-decoration: none;">8 (962) 442-49-21</a></span>
+                    </div>
+                    <div class="contact-item">
+                        <strong>Технический отдел:</strong>
+                        <span><a href="tel:89588581999" style="color: #2a5298; text-decoration: none;">8 (958) 858-19-99</a></span>
+                    </div>
+                </div>
+                <div class="contact-info">
+                    <h3>🚚 Склады</h3>
+                    <div class="contact-item">
+                        <span>Складские помещения расположены в Санкт-Петербурге и Ленинградской области. Возможен самовывоз по предварительной договоренности.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Меркурий. Продажа трансформаторов в Санкт-Петербурге.</p>
+            <p style="margin-top: 10px; opacity: 0.8;">Надежные поставки электротехнического оборудования</p>
+        </div>
+    </footer>
+</body>
+</html>
